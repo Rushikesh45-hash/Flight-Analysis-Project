@@ -34,6 +34,7 @@ function BlackBoxPage() {
     const formData = new FormData();
     formData.append("file", fileData);
     try {
+      // const response = await fetch("http://127.0.0.1:8000/upload"
       const response = await fetch(`${process.env.REACT_APP_BACKEND_URL}/upload`, {
         method: "POST",
         body: formData,
@@ -44,10 +45,10 @@ function BlackBoxPage() {
       const data = await response.json();
       console.log("Backend response:", data);
       generatePDF(data.report_text);
-      toast.success("✅ PDF downloaded on your computer!", { duration: 4000 });
+      toast.success(" PDF downloaded on your computer!", { duration: 4000 });
       
     } catch (error) {
-      toast.error("❌ Something went wrong. Please try again.", { duration: 4000 });
+      toast.error("Something went wrong. Please try again.", { duration: 4000 });
     }
   };
 
